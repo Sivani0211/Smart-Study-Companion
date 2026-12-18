@@ -118,10 +118,10 @@ function CareerGuide() {
   }
 
   const resultSections = [
-    { key: 'resume_analysis', title: 'ðŸ” Resume Analysis' },
-    { key: 'career_recommendations', title: 'ðŸŽ¯ Career Recommendations' },
-    { key: 'skill_gap_analysis', title: 'ðŸ“Š Skill Gap Analysis' },
-    { key: 'learning_roadmap', title: 'ðŸ›£ï¸ Learning Roadmap' },
+    { key: 'resume_analysis', title: '🔍 Resume Analysis' },
+    { key: 'career_recommendations', title: '🎯 Career Recommendations' },
+    { key: 'skill_gap_analysis', title: '📊 Skill Gap Analysis' },
+    { key: 'learning_roadmap', title: '🛣️ Learning Roadmap' },
   ]
 
   return (
@@ -132,7 +132,7 @@ function CareerGuide() {
         </p>
 
         <h1 className="mt-3 text-3xl font-bold text-slate-900">
-          Resume Analyzer & Career Guide ðŸ’¼
+          Resume Analyzer & Career Guide 💼
         </h1>
 
         <p className="mt-3 text-slate-500">
@@ -154,7 +154,7 @@ function CareerGuide() {
       <form onSubmit={handleSubmit}>
         <section className="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold text-slate-900">
-            ðŸ“„ Upload Your Resume
+            📄 Upload Your Resume
           </h2>
 
           <p className="mt-2 text-slate-500">
@@ -238,7 +238,7 @@ function CareerGuide() {
         <section className="mt-10">
           <div className="mb-6 rounded-xl border border-green-200 bg-green-50 p-5">
             <h2 className="text-2xl font-bold text-green-800">
-              Resume Analysis Completed! ðŸŽ‰
+              Resume Analysis Completed! 🎉
             </h2>
             <p className="mt-2 text-green-700">
               Your AI Career Agent has analyzed your resume. Explore your

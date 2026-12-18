@@ -436,7 +436,7 @@ function QuizResult({ data }) {
                           : 'border-slate-400 text-transparent'
                       }`}
                     >
-                      {isSelected ? 'âœ“' : ''}
+                      {isSelected ? '✓' : ''}
                     </span>
 
                     <span className="text-sm text-slate-700">
@@ -807,7 +807,7 @@ export default function StudyAssistant() {
           </p>
 
           <h1 className="mt-2 text-3xl font-bold text-slate-900">
-            Smart Study Assistant ðŸ“š
+            Smart Study Assistant 📚
           </h1>
 
           <p className="mt-2 text-slate-600">
@@ -826,14 +826,14 @@ export default function StudyAssistant() {
               className="font-bold"
               aria-label="Close error"
             >
-              âœ•
+              ✕
             </button>
           </div>
         )}
 
         {uploadMessage && (
           <div className="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-            <p className="font-semibold">âœ“ {uploadMessage}</p>
+            <p className="font-semibold">✓ {uploadMessage}</p>
 
             {documentId && (
               <p className="mt-1">
@@ -849,7 +849,7 @@ export default function StudyAssistant() {
           {/* UPLOAD STUDY MATERIALS */}
 
           <FeatureCard
-            icon="ðŸ“„"
+            icon="📄"
             title="Upload Study Materials"
             description="Upload a PDF document to extract and index its content."
           >
@@ -858,7 +858,7 @@ export default function StudyAssistant() {
                 htmlFor="study-pdf-upload"
                 className="flex min-h-36 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-blue-300 bg-blue-50 p-5 text-center transition hover:border-blue-500 hover:bg-blue-100"
               >
-                <span className="text-4xl">ðŸ“„</span>
+                <span className="text-4xl">📄</span>
 
                 {file ? (
                   <>
@@ -930,7 +930,7 @@ export default function StudyAssistant() {
           {/* GENERATE NOTES */}
 
           <FeatureCard
-            icon="ðŸ“"
+            icon="📝"
             title="Generate Notes"
             description="Create easy-to-understand study notes from your uploaded PDF."
           >
@@ -965,7 +965,7 @@ export default function StudyAssistant() {
           {/* GENERATE QUIZ */}
 
           <FeatureCard
-            icon="ðŸ§ "
+            icon="🧠"
             title="Generate Quiz"
             description="Test your understanding with AI-generated multiple-choice questions."
           >
@@ -987,7 +987,7 @@ export default function StudyAssistant() {
                 setNumberOfQuestions(event.target.value)
                 setError('')
               }}
-              placeholder="Enter number of questions (1â€“100)"
+              placeholder="Enter number of questions (1–100)"
               className="mb-2 w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
             />
 
@@ -1016,7 +1016,7 @@ export default function StudyAssistant() {
           {/* ASK QUESTIONS */}
 
           <FeatureCard
-            icon="ðŸ’¬"
+            icon="💬"
             title="Ask Questions"
             description="Ask questions about your uploaded study material."
           >
@@ -1054,14 +1054,14 @@ export default function StudyAssistant() {
           {/* GENERATE TIMETABLE */}
 
           <FeatureCard
-            icon="ðŸ“…"
+            icon="📅"
             title="Generate Study Timetable"
             description="Create a personalized study schedule based on your exam date and available study hours."
           >
             {documentId ? (
               <div className="mb-4 rounded-xl border border-green-200 bg-green-50 p-4">
                 <p className="font-semibold text-green-800">
-                  âœ“ Uploaded PDF will be used
+                  ✓ Uploaded PDF will be used
                 </p>
 
                 <p className="mt-1 break-all text-sm text-green-700">
@@ -1162,7 +1162,7 @@ export default function StudyAssistant() {
             {results.timetable && (
               <div className="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-4">
                 <h3 className="mb-3 text-lg font-bold text-blue-900">
-                  ðŸ“… Your Personalized Study Timetable
+                  📅 Your Personalized Study Timetable
                 </h3>
 
                 <div className="rounded-lg bg-white p-4">
@@ -1180,7 +1180,7 @@ export default function StudyAssistant() {
           {/* RECORD PROGRESS */}
 
           <FeatureCard
-            icon="ðŸ“Š"
+            icon="📊"
             title="Track Study Progress"
             description="Record your completed topics and study duration."
           >
@@ -1270,7 +1270,7 @@ export default function StudyAssistant() {
           {/* VIEW PROGRESS */}
 
           <FeatureCard
-            icon="ðŸ“ˆ"
+            icon="📈"
             title="My Study Progress"
             description="View your previously recorded study activities."
           >
@@ -1295,7 +1295,7 @@ export default function StudyAssistant() {
           {/* ANALYTICS */}
 
           <FeatureCard
-            icon="ðŸ“‰"
+            icon="📉"
             title="Study Analytics"
             description="View your study statistics and learning performance."
           >

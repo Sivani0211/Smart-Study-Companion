@@ -94,7 +94,7 @@ function Profile() {
       <section className="max-w-3xl rounded-2xl border bg-white p-6 shadow-sm">
         <div className="mb-6 flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-3xl">
-            ðŸ‘¤
+            👤
           </div>
 
           <div>
@@ -150,11 +150,11 @@ function Profile() {
 
 function AppLayout() {
   const navigationItems = [
-    { name: 'Dashboard', path: '/', icon: 'ðŸ ' },
-    { name: 'Study Assistant', path: '/study', icon: 'ðŸ“š' },
-    { name: 'Resume & Career', path: '/career', icon: 'ðŸ’¼' },
-    { name: 'College Enquiry', path: '/college', icon: 'ðŸŽ“' },
-    { name: 'My Profile', path: '/profile', icon: 'ðŸ‘¤' },
+    { name: 'Dashboard', path: '/', icon: '🏠' },
+    { name: 'Study Assistant', path: '/study', icon: '📚' },
+    { name: 'Resume & Career', path: '/career', icon: '💼' },
+    { name: 'College Enquiry', path: '/college', icon: '🎓' },
+    { name: 'My Profile', path: '/profile', icon: '👤' },
   ]
 
   return (

@@ -7,37 +7,37 @@ const features = [
   {
     id: 'pathways',
     title: 'Education Pathways',
-    icon: 'ðŸ§­',
+    icon: '🧭',
     description: 'Explore education options based on your academic background.',
   },
   {
     id: 'courses',
     title: 'Course Recommendations',
-    icon: 'ðŸ“š',
+    icon: '📚',
     description: 'Discover courses and branches suited to your interests.',
   },
   {
     id: 'eligibility',
     title: 'Eligibility Checker',
-    icon: 'âœ…',
+    icon: '✅',
     description: 'Understand admission eligibility and entrance requirements.',
   },
   {
     id: 'search',
     title: 'Live College Search',
-    icon: 'ðŸ«',
+    icon: '🏫',
     description: 'Find colleges based on location, course and budget.',
   },
   {
     id: 'fees',
     title: 'Fees & Admissions',
-    icon: 'ðŸ’°',
+    icon: '💰',
     description: 'Explore available fees and admission information.',
   },
   {
     id: 'assistant',
     title: 'AI College Assistant',
-    icon: 'ðŸ¤–',
+    icon: '🤖',
     description: 'Get personalized guidance about your education.',
   },
 ]
@@ -84,7 +84,7 @@ function ResultValue({ value }) {
         rel="noopener noreferrer"
         className="break-all text-sm font-semibold text-indigo-600 hover:text-indigo-800"
       >
-        Open source â†—
+        Open source ↗
       </a>
     )
   }
@@ -307,7 +307,7 @@ function EducationResults({ result, activeFeature }) {
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-xl">
-            âœ“
+            ✓
           </span>
 
           <div>
@@ -331,7 +331,7 @@ function EducationResults({ result, activeFeature }) {
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
           <div className="mb-5 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xl">
-              ðŸ§­
+              🧭
             </span>
 
             <div>
@@ -409,7 +409,7 @@ function EducationResults({ result, activeFeature }) {
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
           <div className="mb-5 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xl">
-              ðŸ“š
+              📚
             </span>
 
             <div>
@@ -497,7 +497,7 @@ function EducationResults({ result, activeFeature }) {
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
           <div className="mb-5 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xl">
-              âœ…
+              ✅
             </span>
 
             <div>
@@ -551,7 +551,7 @@ function EducationResults({ result, activeFeature }) {
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
           <div className="mb-4 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xl">
-              ðŸ«
+              🏫
             </span>
             <h3 className="text-lg font-bold text-slate-900">
               College Recommendations
@@ -790,7 +790,7 @@ function CollegeEnquiry() {
         {/* Page heading */}
         <header className="mb-8">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700">
-            <span>ðŸŽ“</span>
+            <span>🎓</span>
             <span>YOUR EDUCATION JOURNEY STARTS HERE</span>
           </div>
 
@@ -877,7 +877,7 @@ function CollegeEnquiry() {
                   </p>
 
                   <p className="mt-4 text-sm font-bold text-indigo-700 transition group-hover:text-indigo-900">
-                    Open service â†’
+                    Open service →
                   </p>
                 </button>
               )
@@ -969,7 +969,7 @@ function CollegeEnquiry() {
                   <input
                     value={budget}
                     onChange={(event) => setBudget(event.target.value)}
-                    placeholder="Example: Below â‚¹1 lakh per year"
+                    placeholder="Example: Below ₹1 lakh per year"
                     className={inputClass}
                   />
                 </FormField>
@@ -981,7 +981,7 @@ function CollegeEnquiry() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? 'Generating Guidance...' : 'Get AI Guidance'}
-                {!loading && <span>â†’</span>}
+                {!loading && <span>→</span>}
               </button>
             </form>
           )}
@@ -1060,7 +1060,7 @@ function CollegeEnquiry() {
                   <input
                     value={budget}
                     onChange={(event) => setBudget(event.target.value)}
-                    placeholder="Example: Below â‚¹1 lakh per year"
+                    placeholder="Example: Below ₹1 lakh per year"
                     className={inputClass}
                   />
                 </FormField>
@@ -1085,14 +1085,14 @@ function CollegeEnquiry() {
                   : isFeesFeature
                     ? 'Find Fees & Admission Information'
                     : 'Search Colleges'}
-                {!loading && <span>â†’</span>}
+                {!loading && <span>→</span>}
               </button>
             </form>
           )}
 
           {error && (
             <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-              <span className="text-lg">âš ï¸</span>
+              <span className="text-lg">⚠️</span>
               <p className="leading-6">{error}</p>
             </div>
           )}
@@ -1248,7 +1248,7 @@ function CollegeEnquiry() {
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-100">
                               <span>View Detailed College Information</span>
                               <span className="transition group-open:rotate-180">
-                                â†“
+                                ↓
                               </span>
                             </summary>
 
@@ -1280,7 +1280,7 @@ function CollegeEnquiry() {
                             rel="noopener noreferrer"
                             className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
                           >
-                            View College Profile â†—
+                            View College Profile ↗
                           </a>
                         )}
 
@@ -1291,7 +1291,7 @@ function CollegeEnquiry() {
                             rel="noopener noreferrer"
                             className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                           >
-                            Official Website â†—
+                            Official Website ↗
                           </a>
                         )}
 
@@ -1302,7 +1302,7 @@ function CollegeEnquiry() {
                             rel="noopener noreferrer"
                             className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                           >
-                            Visit Source â†—
+                            Visit Source ↗
                           </a>
                         )}
                       </div>
@@ -1313,7 +1313,7 @@ function CollegeEnquiry() {
 
             {(!result.colleges || result.colleges.length === 0) && (
               <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-                <div className="text-4xl">ðŸ«</div>
+                <div className="text-4xl">🏫</div>
 
                 <h3 className="mt-4 text-lg font-bold text-slate-900">
                   No colleges found
