@@ -1,5 +1,5 @@
 ﻿
-import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   NavLink,
   Routes,
@@ -16,51 +16,16 @@ import CollegeEnquiry from './pages/CollegeEnquiry'
 import Login from './auth/Login'
 import Register from './auth/Register'
 import ProtectedRoute from './auth/ProtectedRoute'
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+import { useAuth } from './auth/AuthContext'
 
 function Profile() {
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const { user, loading, logout } = useAuth()
+  const navigate = useNavigate()
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      const token = localStorage.getItem('smart_study_companion_token')
-
-      if (!token) {
-        setError('Please log in again to view your profile.')
-        setLoading(false)
-        return
-      }
-
-      try {
-        const response = await fetch(`${API_URL}/auth/me`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        })
-
-        const data = await response.json()
-
-        if (!response.ok) {
-          throw new Error(
-            typeof data.detail === 'string'
-              ? data.detail
-              : 'Unable to load your profile.'
-          )
-        }
-
-        setUser(data.user || data)
-      } catch (err) {
-        setError(err.message || 'Unable to connect to the server.')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchProfile()
-  }, [])
+  const handleLogout = () => {
+    logout()
+    navigate('/login', { replace: true })
+  }
 
   const excludedFields = [
     'password',
@@ -87,7 +52,7 @@ function Profile() {
         </h1>
 
         <p className="mt-2 text-slate-500">
-          View your account information.
+          View and manage your account information.
         </p>
       </div>
 
@@ -101,6 +66,7 @@ function Profile() {
             <h2 className="text-xl font-bold text-slate-900">
               Account Details
             </h2>
+
             <p className="text-sm text-slate-500">
               Your registered information
             </p>
@@ -113,13 +79,7 @@ function Profile() {
           </p>
         )}
 
-        {error && (
-          <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
-            {error}
-          </p>
-        )}
-
-        {!loading && !error && displayFields.length > 0 && (
+        {!loading && displayFields.length > 0 && (
           <div className="space-y-4">
             {displayFields.map(([key, value]) => (
               <div
@@ -138,11 +98,21 @@ function Profile() {
           </div>
         )}
 
-        {!loading && !error && displayFields.length === 0 && (
+        {!loading && displayFields.length === 0 && (
           <p className="text-slate-500">
-            No account details were returned by the server.
+            Your account information is unavailable. Please try logging in again.
           </p>
         )}
+
+        <div className="mt-8 border-t border-slate-200 pt-6">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-700"
+          >
+            Sign Out
+          </button>
+        </div>
       </section>
     </main>
   )

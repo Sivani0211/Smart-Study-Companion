@@ -1,8 +1,6 @@
 
 import json
 
-from study.services.gemini_service import generate_gemini_response
-
 
 def analyze_eligibility(
     education_level: str,
@@ -71,6 +69,11 @@ def analyze_eligibility(
     """
 
     try:
+        # Lazy import: Gemini loads only when this function runs.
+        from study.services.gemini_service import (
+            generate_gemini_response
+        )
+
         result = generate_gemini_response(prompt)
 
         if result.startswith("```"):

@@ -26,16 +26,33 @@ function Register() {
       ...previous,
       [name]: value,
     }))
+
+    setError('')
   }
 
   async function handleSubmit(event) {
     event.preventDefault()
 
+    if (loading) return
+
     setError('')
     setSuccess('')
 
+    const fullName = formData.full_name.trim()
+    const email = formData.email.trim().toLowerCase()
+
+    if (!fullName) {
+      setError('Please enter your full name.')
+      return
+    }
+
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match.')
+      return
+    }
+
+    if (formData.password.length < 8) {
+      setError('Password must contain at least 8 characters.')
       return
     }
 
@@ -43,18 +60,30 @@ function Register() {
 
     try {
       await register({
-        full_name: formData.full_name,
-        email: formData.email,
+        full_name: fullName,
+        email,
         password: formData.password,
       })
 
       setSuccess('Account created successfully! Redirecting to Login...')
 
       setTimeout(() => {
-        navigate('/login')
+        navigate('/login', { replace: true })
       }, 1500)
     } catch (err) {
-      setError(err.message || 'Registration failed. Please try again.')
+      const message = err.message || ''
+
+      if (
+        message.toLowerCase().includes('already registered') ||
+        message.toLowerCase().includes('already exists') ||
+        message.toLowerCase().includes('duplicate')
+      ) {
+        setError(
+          'An account with this email address already exists. Please log in instead.'
+        )
+      } else {
+        setError(message || 'Registration failed. Please try again.')
+      }
     } finally {
       setLoading(false)
     }
@@ -79,64 +108,85 @@ function Register() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="full_name"
+              className="mb-2 block text-sm font-medium text-slate-700"
+            >
               Full Name
             </label>
 
             <input
+              id="full_name"
               type="text"
               name="full_name"
               value={formData.full_name}
               onChange={handleChange}
               placeholder="Enter your full name"
+              autoComplete="name"
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-medium text-slate-700"
+            >
               Email Address
             </label>
 
             <input
+              id="email"
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
+              autoComplete="email"
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="password"
+              className="mb-2 block text-sm font-medium text-slate-700"
+            >
               Password
             </label>
 
             <input
+              id="password"
               type={showPassword ? 'text' : 'password'}
               name="password"
               value={formData.password}
               onChange={handleChange}
               placeholder="Create a password"
+              autoComplete="new-password"
+              minLength={8}
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="confirmPassword"
+              className="mb-2 block text-sm font-medium text-slate-700"
+            >
               Confirm Password
             </label>
 
             <input
+              id="confirmPassword"
               type={showPassword ? 'text' : 'password'}
               name="confirmPassword"
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="Confirm your password"
+              autoComplete="new-password"
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
@@ -145,20 +195,28 @@ function Register() {
               <input
                 type="checkbox"
                 checked={showPassword}
-                onChange={(event) => setShowPassword(event.target.checked)}
+                onChange={(event) =>
+                  setShowPassword(event.target.checked)
+                }
               />
               Show password
             </label>
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+            <p
+              role="alert"
+              className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
+            >
               {error}
             </p>
           )}
 
           {success && (
-            <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
+            <p
+              role="status"
+              className="rounded-lg bg-green-50 p-3 text-sm text-green-700"
+            >
               {success}
             </p>
           )}

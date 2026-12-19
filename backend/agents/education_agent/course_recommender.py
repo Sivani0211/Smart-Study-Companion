@@ -1,8 +1,6 @@
 
 import json
 
-from study.services.gemini_service import generate_gemini_response
-
 
 def recommend_courses(
     education_level: str,
@@ -74,6 +72,11 @@ def recommend_courses(
     """
 
     try:
+        # Import Gemini only when recommendations are requested.
+        from study.services.gemini_service import (
+            generate_gemini_response
+        )
+
         result = generate_gemini_response(prompt)
 
         if result.startswith("```"):

@@ -23,18 +23,17 @@ from agents.education_agent.response_agent import (
     generate_education_response
 )
 
-
 def pathway_node(state: EducationAgentState):
     result = generate_education_pathways(
         education_level=state["education_level"],
         stream=state.get("stream"),
-        academic_score=state.get("academic_score")
+        academic_score=state.get("academic_score"),
+        preferred_course=state.get("preferred_course")
     )
 
     return {
         "pathway_recommendations": result
     }
-
 
 def course_node(state: EducationAgentState):
     result = recommend_courses(
@@ -46,7 +45,6 @@ def course_node(state: EducationAgentState):
     return {
         "course_recommendations": result
     }
-
 
 def eligibility_node(state: EducationAgentState):
     target_course = state.get("preferred_course")
@@ -74,49 +72,80 @@ def eligibility_node(state: EducationAgentState):
         "eligibility_guidance": result
     }
 
-
 def college_node(state: EducationAgentState):
     target_course = state.get("preferred_course")
 
     if not target_course:
-        target_course = state["eligibility_guidance"]["target_course"]
+        courses = state["course_recommendations"].get(
+            "recommended_courses", []
+        )
+
+        if courses:
+            target_course = courses[0]["course_name"]
 
     result = recommend_colleges(
         target_course=target_course,
         preferred_location=state.get("preferred_location"),
         budget=state.get("budget"),
-        verified_colleges=state.get("verified_colleges")
+        verified_colleges=state.get("verified_colleges", [])
     )
 
     return {
         "college_recommendations": result
     }
 
-
 def response_node(state: EducationAgentState):
     result = generate_education_response(
-        pathway_recommendations=state["pathway_recommendations"],
-        course_recommendations=state["course_recommendations"],
-        eligibility_guidance=state["eligibility_guidance"],
-        college_recommendations=state["college_recommendations"]
+        pathway_recommendations=state.get(
+            "pathway_recommendations"
+        ),
+        course_recommendations=state.get(
+            "course_recommendations"
+        ),
+        eligibility_guidance=state.get(
+            "eligibility_guidance"
+        ),
+        college_recommendations=state.get(
+            "college_recommendations"
+        )
     )
 
     return {
         "final_response": result
     }
 
-
 def build_education_agent():
-
     graph = StateGraph(EducationAgentState)
 
-    graph.add_node("education_pathway", pathway_node)
-    graph.add_node("course_recommendation", course_node)
-    graph.add_node("eligibility_guidance", eligibility_node)
-    graph.add_node("college_recommendation", college_node)
-    graph.add_node("response_generation", response_node)
+    graph.add_node(
+        "education_pathway",
+        pathway_node
+    )
 
-    graph.add_edge(START, "education_pathway")
+    graph.add_node(
+        "course_recommendation",
+        course_node
+    )
+
+    graph.add_node(
+        "eligibility_guidance",
+        eligibility_node
+    )
+
+    graph.add_node(
+        "college_recommendation",
+        college_node
+    )
+
+    graph.add_node(
+        "response_generation",
+        response_node
+    )
+
+    graph.add_edge(
+        START,
+        "education_pathway"
+    )
 
     graph.add_edge(
         "education_pathway",
@@ -145,10 +174,6 @@ def build_education_agent():
 
     return graph.compile()
 
-
-education_agent = build_education_agent()
-
-
 def run_education_agent(
     student_id: int,
     education_level: str,
@@ -159,6 +184,7 @@ def run_education_agent(
     budget: str = None,
     verified_colleges: list = None
 ):
+    education_agent = build_education_agent()
 
     initial_state = {
         "student_id": student_id,

@@ -1,8 +1,6 @@
 
 import json
 
-from study.services.gemini_service import generate_gemini_response
-
 
 def recommend_colleges(
     target_course: str,
@@ -88,6 +86,11 @@ def recommend_colleges(
     """
 
     try:
+        # Import Gemini only when verified records are available.
+        from study.services.gemini_service import (
+            generate_gemini_response
+        )
+
         result = generate_gemini_response(prompt)
 
         if result.startswith("```"):

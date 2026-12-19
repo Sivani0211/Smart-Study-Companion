@@ -23,16 +23,24 @@ function Login() {
       ...previous,
       [name]: value,
     }))
+
+    if (error) setError('')
   }
 
   async function handleSubmit(event) {
     event.preventDefault()
 
+    if (loading) return
+
     setError('')
     setLoading(true)
 
     try {
-      await login(formData.email, formData.password)
+      await login(
+        formData.email.trim().toLowerCase(),
+        formData.password
+      )
+
       navigate('/', { replace: true })
     } catch (err) {
       setError(err.message || 'Login failed. Please try again.')
@@ -60,32 +68,42 @@ function Login() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-medium text-slate-700"
+            >
               Email Address
             </label>
 
             <input
+              id="email"
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
+              autoComplete="email"
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="password"
+              className="mb-2 block text-sm font-medium text-slate-700"
+            >
               Password
             </label>
 
             <input
+              id="password"
               type={showPassword ? 'text' : 'password'}
               name="password"
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter your password"
+              autoComplete="current-password"
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
@@ -94,14 +112,19 @@ function Login() {
               <input
                 type="checkbox"
                 checked={showPassword}
-                onChange={(event) => setShowPassword(event.target.checked)}
+                onChange={(event) =>
+                  setShowPassword(event.target.checked)
+                }
               />
               Show password
             </label>
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+            <p
+              role="alert"
+              className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
+            >
               {error}
             </p>
           )}
